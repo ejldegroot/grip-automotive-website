@@ -220,5 +220,6 @@ const isActive = (href: string) => path === href || path === href.replace(/\/$/,
       document.getElementById('gc-send').addEventListener('click', send);
       gcText.addEventListener('keydown', (e) => { if (e.key === 'Enter') send(); });
     </script>
+    <script is:inline src="/teller.js" defer></script>
   </body>
 </html>
