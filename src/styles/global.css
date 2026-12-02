@@ -432,7 +432,7 @@ footer .klein{margin-top:44px;padding-top:22px;border-top:1px solid rgba(255,255
   .data .w{grid-template-columns:1fr;gap:18px}
   .slot{padding:90px 0}
   .slot .cover{object-position:72% 40%}
-  .slot:after{background:linear-gradient(180deg,rgba(20,32,50,.9) 0%,rgba(20,32,50,.82) 60%,rgba(20,32,50,.7) 100%)}
+  .slot:after{background:linear-gradient(180deg,rgba(20,32,50,.82) 0%,rgba(20,32,50,.62) 50%,rgba(20,32,50,.35) 100%)}
   footer .rijen{grid-template-columns:1fr}
   .phero{min-height:0}.phero .in{padding:110px 20px 56px}
   .phero h1{font-size:36px}.phero .lead{font-size:17px}
