@@ -1,0 +1,22 @@
+---
+interface Props { intro?: string }
+const { intro = 'De eerste vraag die we krijgen, gaat bijna altijd over de data. Terecht. Dit zijn onze afspraken, en ze staan ook zwart op wit in je contract.' } = Astro.props;
+---
+  <section class="wit dataveilig">
+    <div class="w">
+      <div class="intro rv">
+        <div class="label">Jouw data</div>
+        <h2>Jouw data blijft jouw data</h2>
+        <p>{intro}</p>
+      </div>
+      <div class="drie">
+        <div class="kaart rv"><div class="ic"><svg><use href="#i-sleutel"/></svg></div><h3>Jij blijft eigenaar</h3><p>Je data is van jou. We gebruiken hem alleen om Grip voor jouw bedrijf te laten werken.</p></div>
+        <div class="kaart rv"><div class="ic"><svg><use href="#i-oog"/></svg></div><h3>Grip leest alleen</h3><p>We koppelen aan je systemen, maar veranderen er niets in. Je DMS en je andere pakketten blijven zoals ze zijn.</p></div>
+        <div class="kaart rv"><div class="ic"><svg><use href="#i-pin"/></svg></div><h3>Veilig in Europa</h3><p>Je data staat versleuteld in een Europees datacenter, met elke dag een back-up.</p></div>
+        <div class="kaart rv"><div class="ic"><svg><use href="#i-slot"/></svg></div><h3>Een eigen omgeving</h3><p>Elk bedrijf heeft een eigen, afgeschermde omgeving. Ook GripCoach en GripChat zien alleen jouw cijfers.</p></div>
+        <div class="kaart rv"><div class="ic"><svg><use href="#i-schild"/></svg></div><h3>Niet gedeeld</h3><p>Geen vergelijkingen met andere bedrijven en geen analyses voor derden. Alleen als jij daar schriftelijk mee instemt.</p></div>
+        <div class="kaart rv"><div class="ic"><svg><use href="#i-download"/></svg></div><h3>Altijd mee te nemen</h3><p>Stop je, dan krijg je binnen tien werkdagen al je data mee. Kosteloos, en in een gangbaar formaat.</p></div>
+      </div>
+      <div class="vwo rv"><svg><use href="#i-vink"/></svg><span>Voordat we ook maar één systeem koppelen, tekenen we samen een verwerkersovereenkomst.</span></div>
+    </div>
+  </section>

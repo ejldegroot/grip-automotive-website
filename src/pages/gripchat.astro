@@ -1,0 +1,120 @@
+---
+import Layout from '../layouts/Layout.astro';
+import DataBlok from '../components/DataBlok.astro';
+const vrijdag = [
+  ['jij', 'Hoeveel hybrides verkochten we de laatste drie maanden, en hoe lang stonden ze?'],
+  ['grip', '<b>23 hybrides</b>, gemiddeld 38 dagen. De drie langzaamste stonden boven de 70 dagen.'],
+  ['jij', "En wat verdienen we aan rode auto's?"],
+  ['grip', '<b>Rood verkoopt bij jou goed.</b> Gemiddeld 2.140 euro marge en 34 dagen, tegen 1.890 euro en 46 dagen over alle kleuren.'],
+];
+---
+<Layout
+  title="GripChat · Grip Automotive"
+  description="Je bedrijf in je binnenzak. GripChat kent je DMS, je leads, je werkplaats en je cijfers. Je stelt je vraag in gewone woorden en krijgt direct antwoord."
+>
+  <section class="phero vlak">
+    <div class="in rij2">
+      <div>
+        <div class="label" style="color:var(--licht)">GripChat</div>
+        <h1>Vraag het <span class="accent">je bedrijf</span></h1>
+        <p class="lead">Je bedrijf in je binnenzak. GripChat kent je DMS, je leads, je werkplaats en je cijfers. Je stelt je vraag zoals je hem aan een collega stelt, en krijgt direct antwoord, waar je ook bent.</p>
+        <div class="knoppen"><a class="knop k-licht" href="/demo/">Laat het me zien</a></div>
+      </div>
+      <div class="portret zak"><img class="cover" src="/foto/binnenzak.jpg" alt="Telefoon met GripChat in de binnenzak van een colbert" /></div>
+    </div>
+  </section>
+
+  <section class="grijs">
+    <div class="w rij los">
+      <div class="vrijdag rv">
+        <div class="foto breed"><img class="cover" src="/foto/vrijdag.jpg" alt="Eigenaar op vrijdagmiddag aan tafel met zijn telefoon" loading="lazy" /></div>
+        <div class="chat" data-gesprek={JSON.stringify(vrijdag)} aria-hidden="true">
+          <div class="chat-kop"><div class="bol"><svg><use href="#g"/></svg></div><div><b>GripChat</b><small>Vrijdag, 16:31</small></div></div>
+          <div class="chat-body"></div>
+          <div class="chat-in">Stel je vraag...</div>
+        </div>
+      </div>
+      <div class="intro rv">
+        <div class="label">Vrijdagmiddag, half vijf</div>
+        <h2>De vragen die je vroeger nooit stelde</h2>
+        <p>Hoeveel hybrides hebben we de laatste drie maanden verkocht, en hoe lang stonden die? Normaal een vraag voor maandag. Iemand moet het uit het DMS halen, in Excel zetten en de standdagen erbij zoeken. Dus je stelt hem niet.</p>
+        <p>Met GripChat typ je hem gewoon in. En dan merk je dat de meeste vragen die je stelt, vragen zijn die je vroeger nooit stelde. Niet omdat ze niet belangrijk waren, maar omdat het uitzoeken niet de moeite was.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wit verschil">
+    <div class="w">
+      <div class="intro rv">
+        <div class="label">Het verschil</div>
+        <h2>Eén vraag. Vier manieren om antwoord te krijgen.</h2>
+        <p>Stel, je wilt dit weten:</p>
+      </div>
+      <div class="vraag rv">Wat verdienen we dit jaar aan hybrides, na korting en inruil?</div>
+      <div class="vier-vk">
+        <div class="vk rv "><h3>Je controller</h3><p>Zoekt het voor je uit.</p><ul><li class="nee"><span aria-hidden="true">✕</span>Antwoord pas na dagen</li><li class="ja"><span aria-hidden="true">✓</span>Jouw eigen cijfers</li><li class="ja"><span aria-hidden="true">✓</span>Al je systemen, met de hand</li><li class="nee"><span aria-hidden="true">✕</span>Alleen als er tijd is</li></ul><div class="oordeel rood">Volgende week</div></div>
+        <div class="vk rv "><h3>Een algemene chatbot</h3><p>Weet veel, maar niets van jouw bedrijf.</p><ul><li class="ja"><span aria-hidden="true">✓</span>Direct antwoord</li><li class="nee"><span aria-hidden="true">✕</span>Kent jouw cijfers niet</li><li class="nee"><span aria-hidden="true">✕</span>Ziet geen van je systemen</li><li class="ja"><span aria-hidden="true">✓</span>Dag en nacht bij de hand</li></ul><div class="oordeel rood">Een gok</div></div>
+        <div class="vk rv "><h3>De chat in je pakket</h3><p>Zit in je DMS of je boekhouding.</p><ul><li class="ja"><span aria-hidden="true">✓</span>Direct antwoord</li><li class="ja"><span aria-hidden="true">✓</span>Jouw eigen cijfers</li><li class="nee"><span aria-hidden="true">✕</span>Kent maar één systeem</li><li class="ja"><span aria-hidden="true">✓</span>Dag en nacht bij de hand</li></ul><div class="oordeel oranje">Het halve verhaal</div></div>
+        <div class="vk rv uit"><h3>GripChat</h3><p>Al je systemen in één chat.</p><ul><li class="ja"><span aria-hidden="true">✓</span>Direct antwoord</li><li class="ja"><span aria-hidden="true">✓</span>Jouw eigen cijfers</li><li class="ja"><span aria-hidden="true">✓</span>Al je systemen verbonden</li><li class="ja"><span aria-hidden="true">✓</span>Dag en nacht bij de hand</li></ul><div class="oordeel licht">Het hele verhaal, nu</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="grijs">
+    <div class="w rij los">
+      <div class="intro rv">
+        <div class="label">Maandagochtend, verkoopoverleg</div>
+        <h2>Eén vraag op tafel, en iedereen kijkt naar hetzelfde</h2>
+        <p>Vroeger lag er een stapel uitdraaien waar niemand echt naar keek. Nu stelt iemand hardop een vraag: welke auto's kregen de afgelopen twee weken meer dan vijf leads, maar geen enkele proefrit?</p>
+        <p>GripChat geeft de auto's terug, met de leads erbij. Dan gaat het overleg niet meer over wie gelijk heeft, maar over wat je eraan doet.</p>
+      </div>
+      <div class="foto breed rv"><img class="cover" src="/foto/overleg.jpg" alt="Verkoopoverleg met vier mensen rond een laptop" loading="lazy" /></div>
+    </div>
+  </section>
+
+  <section class="wit momenten">
+    <div class="w">
+      <div class="intro rv">
+        <div class="label">Analyse en voorbereiding</div>
+        <h2>Op het moment dat je het nodig hebt</h2>
+        <p>Je eigen vraagbaak, met alles wat er in je bedrijf gebeurt direct paraat. Voor een gesprek, voor een overleg, of gewoon omdat je het wilt weten.</p>
+      </div>
+      <div class="twee">
+        <div class="moment rv"><h3>Vlak voor een 1-op-1 gesprek</h3><div class="bub jij">Hoe deed Mark het de laatste drie maanden?</div><div class="bub grip"><b>18 auto's verkocht</b>, gemiddeld 1.620 euro marge. Zijn leads belt hij na twee dagen terug, de rest van het team binnen een dag.</div></div>
+        <div class="moment rv"><h3>Tien minuten voor het overleg</h3><div class="bub jij">Wat zijn deze maand de drie grootste afwijkingen?</div><div class="bub grip">De werkplaats doet <b>vier dagen langer</b> over een auto. De korting op SUV's ligt 600 euro hoger dan vorige maand. Twaalf leads zijn niet opgevolgd.</div></div>
+        <div class="moment rv"><h3>Als je het wilt begrijpen</h3><div class="bub jij">Waarom is de marge in het derde kwartaal gedaald?</div><div class="bub grip"><b>Twee oorzaken:</b> inruil boven de taxatiewaarde en zes auto's die na 90 dagen zijn afgeprijsd. Zonder die twee was de marge gelijk gebleven.</div></div>
+        <div class="moment rv"><h3>Als iemand je iets vertelt</h3><div class="bub jij">Klopt het dat hybrides bij ons slecht lopen?</div><div class="bub grip"><b>Nee.</b> Hybrides staan gemiddeld 38 dagen, de rest 46. Alleen boven de 35.000 euro lopen ze trager.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="grijs vormen">
+    <div class="w">
+      <div class="intro rv">
+        <div class="label">Analyse</div>
+        <h2>Meer dan <span class="donkerblauw">een antwoord</span></h2>
+        <p>Een snelle vraag, een hele analyse of een pdf voor je overleg. Allemaal vanuit dezelfde chat.</p>
+      </div>
+      <div class="drie">
+        <div class="vorm rv">
+          <div class="vis"><svg viewBox="0 0 400 200" class="lijn" aria-hidden="true"><line x1="30" y1="50" x2="380" y2="50"/><line x1="30" y1="105" x2="380" y2="105"/><line x1="30" y1="160" x2="380" y2="160"/><polyline points="45,150 100,128 155,138 210,98 265,110 320,70 365,86"/><g><circle cx="45" cy="150" r="7"/><circle cx="100" cy="128" r="7"/><circle cx="155" cy="138" r="7"/><circle cx="210" cy="98" r="7"/><circle cx="265" cy="110" r="7"/><circle cx="320" cy="70" r="7"/><circle cx="365" cy="86" r="7"/></g></svg></div>
+          <h3>Met een grafiek erbij</h3>
+          <p>Vraag je iets per maand, per merk of per verkoper, dan zie je het meteen in een grafiek onder het antwoord.</p>
+        </div>
+        <div class="vorm rv">
+          <div class="vis ana"><div class="bub jij">Maak een analyse van de marge dit kwartaal</div><div class="rapport"><b>Marge per auto staat onder druk</b><span>Meer auto's verkocht, maar gemiddeld 310 euro minder per auto. De hogere inruilwaarde verklaart bijna het hele verschil.</span></div></div>
+          <h3>Een analyse in een minuut</h3>
+          <p>GripChat zoekt zelf uit welke cijfers erbij horen en schrijft een kort rapport: wat opvalt, waarom, en wat je verder kunt uitzoeken.</p>
+        </div>
+        <div class="vorm rv">
+          <div class="vis pdf"><div class="doc"><i class="k1"></i><i class="k2"></i><i class="r"></i><i class="r kort"></i><svg viewBox="0 0 120 44" aria-hidden="true"><polyline points="4,38 30,28 48,32 74,12 92,18 116,4"/></svg><i class="k3"></i><i class="r kort"></i></div><div class="pijl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></div>
+          <h3>Als pdf naar je overleg</h3>
+          <p>Met één tik deel je het rapport als pdf, via WhatsApp of mail. Klaar voor je 1-op-1 gesprek of je overleg.</p>
+        </div>
+      </div>
+      <div class="zakregel rv"><div class="bol"><svg><use href="#g"/></svg></div><b>GripChat staat op je telefoon. Altijd in je binnenzak.</b></div>
+    </div>
+  </section>
+
+  <DataBlok intro="Je stelt GripChat vragen over je eigen bedrijf. Dan wil je ook weten waar die cijfers staan en wie erbij kan. Dit zijn onze afspraken, en ze staan zwart op wit in je contract." />
+</Layout>

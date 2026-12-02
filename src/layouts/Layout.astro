@@ -1,5 +1,6 @@
 ---
 import '@fontsource/inter/400.css';
+import '@fontsource/inter/500.css';
 import '@fontsource/inter/600.css';
 import '@fontsource/inter/700.css';
 import '@fontsource/inter/800.css';
@@ -8,16 +9,18 @@ import '../styles/global.css';
 interface Props {
   title: string;
   description: string;
+  geenSlot?: boolean;
 }
-const { title, description } = Astro.props;
+const { title, description, geenSlot = false } = Astro.props;
 const path = Astro.url.pathname;
 const nav = [
-  { href: '/', label: 'Home' },
   { href: '/product/', label: 'Product' },
-  { href: '/waarom-grip/', label: 'Waarom Grip' },
+  { href: '/gripchat/', label: 'GripChat' },
+  { href: '/begeleiding/', label: 'Begeleiding' },
   { href: '/over-griplab/', label: 'Over GripLab' },
 ];
 const isActive = (href: string) => path === href || path === href.replace(/\/$/, '');
+const wa = 'https://wa.me/31622815389?text=Hoi%20Grip%2C%20ik%20heb%20een%20vraag%20over%20Grip%20Automotive.';
 ---
 <!doctype html>
 <html lang="nl">
@@ -39,121 +42,107 @@ const isActive = (href: string) => path === href || path === href.replace(/\/$/,
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="250" />
     <meta property="og:image:height" content="250" />
-    <meta property="og:image:alt" content="Grip Automotive — Grip geeft je de focus. Jij beslist." />
+    <meta property="og:image:alt" content="Grip Automotive. Geen dag hetzelfde. Wel altijd grip." />
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={new URL('/og-klein.png', Astro.site)} />
+    <script is:inline>document.documentElement.classList.add('js');</script>
   </head>
   <body>
-    <header class="site-header">
-      <div class="inner">
-        <a href="/" class="logo" aria-label="Grip Automotive — home">
-          <img src="/logo-icon.svg" alt="" width="34" height="34" style="margin-right:10px; border-radius:8px;" />
-          <span class="grip">Grip&nbsp;</span><span class="auto">Automotive</span>
-        </a>
-        <nav class="main" aria-label="Hoofdmenu">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <symbol id="g" viewBox="0 0 100 100"><path d="M 70.1 21.3 A 35 35 0 1 0 70.1 78.7" fill="none" stroke="currentColor" stroke-width="8.5" stroke-linecap="round"/><path d="M 62.35 56.15 H 89.15 Q 92.65 56.15 92.65 59.65 V 86.45 Q 92.65 89.25 89.85 89.25 H 88.25 Q 85.45 89.25 85.45 86.45 V 63.35 H 62.35 Q 59.55 63.35 59.55 60.55 V 58.95 Q 59.55 56.15 62.35 56.15 Z" fill="currentColor" opacity=".6"/></symbol>
+      <symbol id="i-zon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+      <symbol id="i-staaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 20V10M12 20V4M18 20v-7"/></symbol>
+      <symbol id="i-koers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></symbol>
+      <symbol id="i-sleutel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3"/></symbol>
+      <symbol id="i-oog" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+      <symbol id="i-slot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+      <symbol id="i-truck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M1 6h13v10H1zM14 10h4l3 3v3h-7z"/><circle cx="5.5" cy="18" r="2"/><circle cx="17.5" cy="18" r="2"/></symbol>
+      <symbol id="i-golf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 8L9 4l-3 8H2"/></symbol>
+      <symbol id="i-lijst" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+      <symbol id="i-mensen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="7" r="4"/><path d="M1 21v-2a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v2M16 3.1a4 4 0 0 1 0 7.8M23 21v-2a4 4 0 0 0-3-3.9"/></symbol>
+      <symbol id="i-vink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></symbol>
+      <symbol id="i-agenda" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+      <symbol id="i-vlag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22V4s1-1 4-1 5 2 8 2 4-1 4-1v11s-1 1-4 1-5-2-8-2-4 1-4 1"/></symbol>
+      <symbol id="i-schild" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></symbol>
+    </svg>
+
+    <header class="kop">
+      <nav class="nav" aria-label="Hoofdmenu">
+        <a class="logo" href="/" aria-label="Grip Automotive, naar de homepage"><svg><use href="#g"/></svg>Grip <i>Automotive</i></a>
+        <div class="menu">
           {nav.map((item) => (
             <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a>
           ))}
-          <a href="/demo/" class="btn btn-primary">Demo aanvragen</a>
-          <button class="menu-btn" id="menu-btn" aria-label="Menu openen" aria-expanded="false" aria-controls="mobile-nav">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
-          </button>
-        </nav>
-      </div>
-      <nav class="mobile-nav" id="mobile-nav" aria-label="Mobiel menu">
-        {nav.map((item) => (
-          <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a>
-        ))}
-        <a href="/demo/">Demo aanvragen</a>
+        </div>
+        <a class="knop k-wit" href="/demo/">Plan een kennismaking</a>
+        <button class="menu-knop" id="menu-knop" aria-label="Menu openen" aria-expanded="false" aria-controls="mobiel-menu">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
+      </nav>
+      <nav class="mobiel-menu" id="mobiel-menu" aria-label="Mobiel menu">
+        <a href="/">Home</a>
+        {nav.map((item) => (<a href={item.href}>{item.label}</a>))}
+        <a class="knop k-licht" href="/demo/">Plan een kennismaking</a>
       </nav>
     </header>
 
     <main>
       <slot />
+
+      {!geenSlot && (
+        <section class="slot donker">
+          <img class="cover" src="/foto/bezoek.jpg" alt="Bezoeker wordt met een handdruk ontvangen in de showroom" loading="lazy" />
+          <div class="w">
+            <div class="label">Geen dag hetzelfde. Wel altijd grip.</div>
+            <h2>Zullen we een keer bij je langskomen?</h2>
+            <p>We laten zien wat Grip met jouw systemen kan, op je eigen locatie. Vrijblijvend, en je hoeft niets voor te bereiden.</p>
+            <div class="knoppen"><a class="knop k-licht" href="/demo/">Plan een kennismaking</a><a class="knop k-rand" href={wa} target="_blank" rel="noopener">Stuur een WhatsApp</a></div>
+          </div>
+        </section>
+      )}
     </main>
 
-    <section class="section navy cta-band">
-      <svg class="section-arc" viewBox="0 0 100 100" aria-hidden="true">
-        <path d="M 70.1 21.3 A 35 35 0 1 0 70.1 78.7" fill="none" stroke="#ffffff" stroke-opacity="0.06" stroke-width="8.5" stroke-linecap="round"/><path d="M 62.35 56.15 H 89.15 Q 92.65 56.15 92.65 59.65 V 86.45 Q 92.65 89.25 89.85 89.25 H 88.25 Q 85.45 89.25 85.45 86.45 V 63.35 H 62.35 Q 59.55 63.35 59.55 60.55 V 58.95 Q 59.55 56.15 62.35 56.15 Z" fill="#ffffff" fill-opacity="0.06"/>
-      </svg>
-      <div class="wrap">
-        <p class="kicker">Zien hoe het werkt?</p>
-        <h2>Eén demo. Jouw cijfers, jouw markt.</h2>
-        <p class="lead">In een half uur laten we zien hoe Grip Automotive inkoop, pricing en leads met elkaar verbindt — en wat dat voor jouw voorraad betekent.</p>
-        <p class="slotzin">Grip geeft je de focus. Jij beslist.</p>
-        <a href="/demo/" class="btn btn-primary">Demo aanvragen</a>
-      </div>
-    </section>
-
-    <footer class="site-footer">
-      <div class="inner">
-        <div>
-          <a href="/" class="logo" style="margin-bottom:10px;">
-            <img src="/logo-icon.svg" alt="" width="30" height="30" style="margin-right:10px; border-radius:7px;" />
-            <span class="grip">Grip&nbsp;</span><span class="auto">Automotive</span>
-          </a>
-          <p style="font-size:0.9rem; max-width:34ch; color:var(--grey);">Grip geeft je de focus. Jij beslist.<br />Software voor autobedrijven die willen sturen in plaats van terugkijken.</p>
-        </div>
-        <div class="cols">
+    <footer>
+      <div class="w">
+        <div class="rijen">
           <div>
-            <h4>Site</h4>
-            <ul>
-              <li><a href="/product/">Product</a></li>
-              <li><a href="/waarom-grip/">Waarom Grip</a></li>
-              <li><a href="/over-griplab/">Over GripLab</a></li>
-              <li><a href="/demo/">Demo aanvragen</a></li>
-            </ul>
+            <a class="logo" href="/"><svg><use href="#g"/></svg>Grip <i>Automotive</i></a>
+            <div class="slogan">Geen dag hetzelfde. <b>Wel altijd grip.</b></div>
+            Software en begeleiding voor autobedrijven.
           </div>
           <div>
-            <h4>Contact</h4>
-            <ul>
-              <li><a href="mailto:info@griplab.nl">info@griplab.nl</a></li>
-              <li><a href="https://griplab.nl" rel="noopener">griplab.nl</a></li>
-              <li style="margin-top:12px;">
-                <a class="wa-footer" href="https://wa.me/31622815389?text=Hoi%20Grip%2C%20ik%20heb%20een%20vraag%20over%20Grip%20Automotive." target="_blank" rel="noopener">
-                  <svg viewBox="0 0 32 32" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M16 3C9.4 3 4 8.4 4 15c0 2.1.6 4.2 1.6 6L4 29l8.2-1.5c1.2.6 2.5.9 3.8.9 6.6 0 12-5.4 12-12S22.6 3 16 3zm0 21.8c-1.2 0-2.4-.3-3.4-.8l-.6-.3-4.9.9 1-4.7-.4-.6c-.9-1.5-1.4-3.2-1.4-4.9 0-5.2 4.3-9.4 9.6-9.4s9.6 4.2 9.6 9.4-4.3 9.4-9.5 9.4z"/></svg>
-                  WhatsApp ons
-                </a>
-              </li>
-            </ul>
+            <h4>SITE</h4>
+            {nav.map((item) => (<a href={item.href}>{item.label}</a>))}
+            <a href="/demo/">Plan een kennismaking</a>
+          </div>
+          <div>
+            <h4>CONTACT</h4>
+            <a href="mailto:info@griplab.nl">info@griplab.nl</a>
+            <a href={wa} target="_blank" rel="noopener">WhatsApp</a>
+            <a href="https://griplab.nl" rel="noopener">griplab.nl</a>
           </div>
         </div>
+        <div class="klein">© {new Date().getFullYear()} GripLab B.V.</div>
       </div>
-      <div class="bottom">© {new Date().getFullYear()} GripLab — Grip Automotive is een product van GripLab.</div>
     </footer>
-    <script>
-      // Mobiel menu
-      const menuBtn = document.getElementById('menu-btn');
-      const mobileNav = document.getElementById('mobile-nav');
-      if (menuBtn && mobileNav) {
-        menuBtn.addEventListener('click', () => {
-          const open = mobileNav.classList.toggle('open');
-          menuBtn.setAttribute('aria-expanded', String(open));
-        });
-      }
-      // Subtiele scroll-reveal
-      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        const targets = document.querySelectorAll('.card, .feature-row, .layer, .segment-strip, .section h2, .section .lead');
-        targets.forEach((el) => el.classList.add('reveal'));
-        const io = new IntersectionObserver((entries) => {
-          entries.forEach((e) => {
-            if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
-          });
-        }, { threshold: 0.12 });
-        targets.forEach((el) => io.observe(el));
-      }
-    </script>
-    <!-- GripChat + WhatsApp (de chat heette tot 20 nov 2026 GripCoach) -->
+
+    <!-- zwevende GripChat (sitechat) en WhatsApp -->
     <div class="float-stack">
       <button class="gc-btn" id="gc-open" aria-label="Chat met GripChat">
         <img src="/gripchat-icon.svg" alt="" /><span class="gc-label">Vraag het GripChat</span>
       </button>
-      <a class="wa-btn" id="wa-btn" href="https://wa.me/31622815389?text=Hoi%20Grip%2C%20ik%20heb%20een%20vraag%20over%20Grip%20Automotive." target="_blank" rel="noopener" aria-label="Direct contact met Grip via WhatsApp" title="Wil je direct contact met Grip? WhatsApp dan.">
+      <a class="wa-btn" href={wa} target="_blank" rel="noopener" aria-label="Direct contact met Grip via WhatsApp" title="Wil je direct contact met Grip? WhatsApp dan.">
         <svg viewBox="0 0 32 32" width="30" height="30" fill="#fff"><path d="M16 3C9.4 3 4 8.4 4 15c0 2.1.6 4.2 1.6 6L4 29l8.2-1.5c1.2.6 2.5.9 3.8.9 6.6 0 12-5.4 12-12S22.6 3 16 3zm0 21.8c-1.2 0-2.4-.3-3.4-.8l-.6-.3-4.9.9 1-4.7-.4-.6c-.9-1.5-1.4-3.2-1.4-4.9 0-5.2 4.3-9.4 9.6-9.4s9.6 4.2 9.6 9.4-4.3 9.4-9.5 9.4zm5.3-7c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3z"/></svg>
       </a>
     </div>
+    <script is:inline>
+      (function(){var h=document.querySelector('.hero');if(!h||!('IntersectionObserver' in window))return;
+      new IntersectionObserver(function(e){document.body.classList.toggle('in-hero',e[0].intersectionRatio>0.35)},{threshold:[0,0.35,1]}).observe(h);})();
+    </script>
     <div class="gc-panel" id="gc-panel" role="dialog" aria-label="GripChat">
       <div class="gc-head">
         <img src="/gripchat-icon-dark.svg" alt="" />
@@ -167,14 +156,67 @@ const isActive = (href: string) => path === href || path === href.replace(/\/$/,
       </div>
       <div class="gc-note">GripChat is AI en kan zich vergissen. Wil je direct contact met Grip? WhatsApp dan via de groene knop.</div>
     </div>
+
     <script>
-      const gcPanel = document.getElementById('gc-panel');
-      const gcMsgs = document.getElementById('gc-msgs');
-      const gcText = document.getElementById('gc-text');
-      const history = [];
+      // Mobiel menu
+      const menuKnop = document.getElementById('menu-knop');
+      const mobielMenu = document.getElementById('mobiel-menu');
+      if (menuKnop && mobielMenu) {
+        menuKnop.addEventListener('click', () => {
+          const open = mobielMenu.classList.toggle('open');
+          menuKnop.setAttribute('aria-expanded', String(open));
+        });
+      }
+
+      // Binnenkomen bij scrollen
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('zie'); io.unobserve(e.target); } });
+      }, { threshold: 0.12 });
+      document.querySelectorAll('.rv').forEach((el) => {
+        const broers = el.parentElement ? [...el.parentElement.children].filter((c) => c.classList.contains('rv')) : [];
+        if (broers.length > 1) (el as HTMLElement).style.transitionDelay = (broers.indexOf(el) % 4) * 90 + 'ms';
+        io.observe(el);
+      });
+
+      // Voorbeeldgesprekken die zichzelf typen
+      const wacht = (ms: number) => new Promise((r) => setTimeout(r, ms));
+      function typ(el: HTMLElement, tekst: string, snel: number) {
+        return new Promise<void>((r) => {
+          let i = 0; const c = document.createElement('span'); c.className = 'cursor'; el.textContent = ''; el.appendChild(c);
+          const t = setInterval(() => { c.before(tekst[i]); i++; if (i >= tekst.length) { clearInterval(t); c.remove(); r(); } }, snel);
+        });
+      }
+      async function speel(kaart: HTMLElement) {
+        const body = kaart.querySelector('.chat-body') as HTMLElement;
+        const g: [string, string][] = JSON.parse(kaart.dataset.gesprek || '[]');
+        const stil = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (stil) {
+          g.slice(-3).forEach(([wie, tekst]) => { const b = document.createElement('div'); b.className = 'bub ' + wie; b.innerHTML = tekst; body.appendChild(b); });
+          return;
+        }
+        while (true) {
+          body.innerHTML = '';
+          for (const [wie, tekst] of g) {
+            const b = document.createElement('div'); b.className = 'bub ' + wie; body.appendChild(b);
+            if (wie === 'jij') { await typ(b, tekst, 36); await wacht(500); }
+            else { b.innerHTML = '<span class="cursor"></span>'; await wacht(900); b.innerHTML = tekst; await wacht(2400); }
+            while (body.children.length > 3) body.firstElementChild?.remove();
+          }
+          await wacht(3500);
+        }
+      }
+      document.querySelectorAll<HTMLElement>('[data-gesprek]').forEach(speel);
+    </script>
+
+    <script>
+      // Sitechat GripChat
+      const gcPanel = document.getElementById('gc-panel')!;
+      const gcMsgs = document.getElementById('gc-msgs')!;
+      const gcText = document.getElementById('gc-text') as HTMLInputElement;
+      const history: { role: string; content: string }[] = [];
       const convId = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2));
       let busy = false;
-      function addMsg(role, text, typing = false) {
+      function addMsg(role: string, text: string, typing = false) {
         const el = document.createElement('div');
         el.className = 'gc-msg ' + (role === 'user' ? 'user' : 'bot') + (typing ? ' typing' : '');
         el.textContent = text;
@@ -185,13 +227,13 @@ const isActive = (href: string) => path === href || path === href.replace(/\/$/,
       function openPanel() {
         gcPanel.classList.add('open');
         if (history.length === 0) {
-          addMsg('assistant', 'Hoi, ik ben GripChat. Vraag me wat je wilt over Grip Automotive — wat het is, voor wie het werkt, of wat het jou zou kunnen opleveren.');
+          addMsg('assistant', 'Hoi, ik ben GripChat. Vraag me wat je wilt over Grip Automotive: wat het is, voor wie het werkt, of wat het jou zou kunnen opleveren.');
         }
         gcText.focus();
       }
-      document.getElementById('gc-open').addEventListener('click', openPanel);
-      document.getElementById('gc-close').addEventListener('click', () => gcPanel.classList.remove('open'));
-      document.querySelectorAll('[data-open-gripcoach]').forEach((el) => el.addEventListener('click', (e) => { e.preventDefault(); openPanel(); }));
+      document.getElementById('gc-open')!.addEventListener('click', openPanel);
+      document.getElementById('gc-close')!.addEventListener('click', () => gcPanel.classList.remove('open'));
+      document.querySelectorAll('[data-open-gripchat]').forEach((el) => el.addEventListener('click', (e) => { e.preventDefault(); openPanel(); }));
       async function send() {
         const text = gcText.value.trim();
         if (!text || busy) return;
@@ -208,7 +250,7 @@ const isActive = (href: string) => path === href || path === href.replace(/\/$/,
           });
           const data = await res.json();
           t.remove();
-          const reply = data.reply || 'Er ging iets mis — probeer het nog eens.';
+          const reply = data.reply || 'Er ging iets mis, probeer het nog eens.';
           addMsg('assistant', reply);
           history.push({ role: 'assistant', content: reply });
         } catch {
@@ -217,7 +259,7 @@ const isActive = (href: string) => path === href || path === href.replace(/\/$/,
         }
         busy = false;
       }
-      document.getElementById('gc-send').addEventListener('click', send);
+      document.getElementById('gc-send')!.addEventListener('click', send);
       gcText.addEventListener('keydown', (e) => { if (e.key === 'Enter') send(); });
     </script>
     <script is:inline src="/teller.js" defer></script>
