@@ -254,7 +254,7 @@ footer .slogan b{color:var(--licht)}
 footer h4{color:#fff;font-size:13px;letter-spacing:.14em;margin-bottom:14px}
 footer a{display:block;margin-bottom:9px}
 footer a:hover{color:#fff}
-footer .klein{margin-top:44px;padding-top:22px;border-top:1px solid rgba(255,255,255,.1);font-size:13px}
+footer .klein{margin-top:44px;padding-top:22px;border-top:1px solid rgba(255,255,255,.1);font-size:13px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px}
 
 /* zwevende GripChat (sitechat) en WhatsApp */
 .float-stack{position:fixed;right:22px;bottom:22px;z-index:90;display:flex;flex-direction:column;gap:12px;align-items:flex-end}
