@@ -1,6 +1,6 @@
 /* Grip Automotive, huisstijl december 2026 */
 :root{
-  --navy:#243650; --navy-d:#1b2a40; --staal:#4F6D9E; --licht:#8FB0E6;
+  --navy:#243650; --navy-d:#1b2a40; --staal:#4F6D9E; --licht:#AEBCD2;
   --grijs:#F2F4F8; --tekst:#1d2939; --zacht:#5b6b80; --lijn:#e3e8f0;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -16,7 +16,8 @@ section{position:relative}
 /* knoppen en labels */
 .knop{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:14px 24px;font-weight:600;font-size:15px;transition:transform .15s ease;cursor:pointer;border:0}
 .knop:hover{transform:translateY(-1px)}
-.k-licht{background:var(--licht);color:var(--navy-d)}
+.k-licht{background:#fff;color:var(--navy-d)}
+.k-licht:hover{background:#E8EDF4}
 .k-wit{background:#fff;color:var(--navy)}
 .k-rand{border:1.5px solid rgba(255,255,255,.55);color:#fff;background:transparent}
 .k-navy{background:var(--navy);color:#fff}
@@ -88,7 +89,7 @@ h2{font-size:46px;line-height:1.1;font-weight:800;letter-spacing:-.02em;color:va
 .chat-kop .bol svg{width:17px;height:17px}
 .chat-kop b{font-size:14px}
 .chat-kop small{display:block;color:var(--zacht);font-size:12px}
-.chat-body{padding:16px;display:flex;flex-direction:column;gap:10px;min-height:190px}
+.chat-body{padding:16px;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;min-height:190px}
 .bub{max-width:88%;padding:10px 13px;border-radius:14px;line-height:1.45}
 .bub.jij{align-self:flex-end;background:var(--navy);color:#fff;border-bottom-right-radius:4px}
 .bub.grip{align-self:flex-start;background:var(--grijs);border-bottom-left-radius:4px}
@@ -417,7 +418,8 @@ footer .klein{margin-top:44px;padding-top:22px;border-top:1px solid rgba(255,255
   .mobiel-menu .knop{margin-top:16px;justify-content:center;border:0}
   .hero .cover{transform:none;animation:none}
   .hero{min-height:0}.hero .in{flex-direction:column;align-items:flex-start;padding:120px 20px 60px}
-  .hero:after{background:linear-gradient(180deg,rgba(20,32,50,.6) 0%,rgba(20,32,50,.93) 55%)}
+  .hero:after{background:linear-gradient(180deg,rgba(20,32,50,.35) 0%,rgba(20,32,50,.62) 40%,rgba(20,32,50,.82) 75%)}
+  .hero .cover{object-position:62% 30%}
   .hero h1{font-size:40px}.hero .lead{font-size:18px}.hero .sub{font-size:16px}
   .chat{width:100%;max-width:380px}
   h2,.slot h2{font-size:32px}
@@ -451,4 +453,13 @@ footer .klein{margin-top:44px;padding-top:22px;border-top:1px solid rgba(255,255
   .gc-btn .gc-label{display:none}
   .gc-btn img{width:28px;height:28px}
   .gc-panel{bottom:84px}
+}
+
+/* telefoon: kaartrijen opzij vegen in plaats van eindeloos onder elkaar */
+@media (max-width:980px){
+  .veeg{display:flex !important;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-left:-20px;margin-right:-20px;padding:4px 20px 20px;scroll-padding-left:20px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .veeg::-webkit-scrollbar{display:none}
+  .veeg>*{flex:0 0 84%;scroll-snap-align:start;margin:0 !important}
+  .js .veeg>.rv{opacity:1;transform:none}
+  .veeg.vier-vk>*{flex-basis:78%}
 }

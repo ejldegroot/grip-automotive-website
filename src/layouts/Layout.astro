@@ -196,18 +196,22 @@ const wa = 'https://wa.me/31622815389?text=Hoi%20Grip%2C%20ik%20heb%20een%20vraa
         }
         // vaste hoogte: de grootste stand van het gesprek vooraf meten, zodat de pagina niet verspringt
         const meet = () => {
-          body.style.minHeight = ''; let max = 0;
+          // meten in een onzichtbare kopie, zodat het lopende gesprek niet wordt verstoord
+          const m = body.cloneNode(false) as HTMLElement;
+          m.style.cssText = 'position:absolute;visibility:hidden;left:0;top:0;min-height:0;width:' + body.clientWidth + 'px';
+          body.parentElement!.appendChild(m); let max = 0;
           for (let i = 0; i < g.length; i++) {
-            body.innerHTML = '';
-            g.slice(Math.max(0, i - 3), i + 1).forEach(([wie, tekst]) => { const b = document.createElement('div'); b.className = 'bub ' + wie; b.innerHTML = tekst; body.appendChild(b); });
-            max = Math.max(max, body.offsetHeight);
+            m.innerHTML = '';
+            g.slice(Math.max(0, i - 3), i + 1).forEach(([wie, tekst]) => { const b = document.createElement('div'); b.className = 'bub ' + wie; b.innerHTML = tekst; m.appendChild(b); });
+            max = Math.max(max, m.offsetHeight);
           }
+          m.remove();
           body.style.minHeight = max + 'px';
         };
         meet();
-        if (document.fonts) document.fonts.ready.then(() => { const bewaar = body.innerHTML; meet(); body.innerHTML = bewaar; });
+        if (document.fonts) document.fonts.ready.then(meet);
         let breedte = window.innerWidth;
-        window.addEventListener('resize', () => { if (window.innerWidth !== breedte) { breedte = window.innerWidth; const bewaar = body.innerHTML; meet(); body.innerHTML = bewaar; } });
+        window.addEventListener('resize', () => { if (window.innerWidth !== breedte) { breedte = window.innerWidth; meet(); } });
         while (true) {
           body.innerHTML = '';
           for (const [wie, tekst] of g) {
