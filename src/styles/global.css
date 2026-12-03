@@ -418,7 +418,7 @@ footer .klein{margin-top:44px;padding-top:22px;border-top:1px solid rgba(255,255
   .mobiel-menu .knop{margin-top:16px;justify-content:center;border:0}
   .hero .cover{transform:none;animation:none}
   .hero{min-height:0}.hero .in{flex-direction:column;align-items:flex-start;padding:120px 20px 60px}
-  .hero:after{background:linear-gradient(180deg,rgba(20,32,50,.35) 0%,rgba(20,32,50,.62) 40%,rgba(20,32,50,.82) 75%)}
+  .hero:after{background:linear-gradient(180deg,rgba(20,32,50,.25) 0%,rgba(20,32,50,.42) 40%,rgba(20,32,50,.6) 75%,rgba(20,32,50,.72) 100%)}
   .hero .cover{object-position:62% 30%}
   .hero h1{font-size:40px}.hero .lead{font-size:18px}.hero .sub{font-size:16px}
   .chat{width:100%;max-width:380px}
@@ -434,7 +434,7 @@ footer .klein{margin-top:44px;padding-top:22px;border-top:1px solid rgba(255,255
   .data .w{grid-template-columns:1fr;gap:18px}
   .slot{padding:90px 0}
   .slot .cover{object-position:72% 40%}
-  .slot:after{background:linear-gradient(180deg,rgba(20,32,50,.82) 0%,rgba(20,32,50,.62) 50%,rgba(20,32,50,.35) 100%)}
+  .slot:after{background:linear-gradient(180deg,rgba(20,32,50,.6) 0%,rgba(20,32,50,.42) 50%,rgba(20,32,50,.18) 100%)}
   footer .rijen{grid-template-columns:1fr}
   .phero{min-height:0}.phero .in{padding:110px 20px 56px}
   .phero h1{font-size:36px}.phero .lead{font-size:17px}
@@ -455,11 +455,51 @@ footer .klein{margin-top:44px;padding-top:22px;border-top:1px solid rgba(255,255
   .gc-panel{bottom:84px}
 }
 
-/* telefoon: kaartrijen opzij vegen in plaats van eindeloos onder elkaar */
+/* telefoon: compacter, alles in hetzelfde overzicht */
 @media (max-width:980px){
-  .veeg{display:flex !important;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-left:-20px;margin-right:-20px;padding:4px 20px 20px;scroll-padding-left:20px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-  .veeg::-webkit-scrollbar{display:none}
-  .veeg>*{flex:0 0 84%;scroll-snap-align:start;margin:0 !important}
-  .js .veeg>.rv{opacity:1;transform:none}
-  .veeg.vier-vk>*{flex-basis:78%}
+  .hero h1,.hero .lead,.hero .sub,.slot h2,.slot p,.slot .label{text-shadow:0 1px 14px rgba(10,18,30,.55)}
+  .drie,.vier,.twee{margin-top:32px;gap:14px}
+  /* kaarten met icoon: icoon links, tekst rechts, als één lijst */
+  .dataveilig .drie,.vier{gap:0;background:#fff;border:1px solid var(--lijn);border-radius:18px;padding:4px 18px}
+  .dataveilig .kaart,.vier .kaart{display:grid;grid-template-columns:40px 1fr;column-gap:14px;align-items:start;border:0;border-bottom:1px solid var(--lijn);border-radius:0;box-shadow:none;padding:16px 0;background:none}
+  .dataveilig .kaart:last-child,.vier .kaart:last-child{border-bottom:0}
+  .dataveilig .kaart .ic,.vier .kaart .ic{width:40px;height:40px;border-radius:11px;margin:0;grid-row:span 2}
+  .dataveilig .kaart .ic svg,.vier .kaart .ic svg{width:20px;height:20px}
+  .dataveilig .kaart h3,.vier .kaart h3{font-size:17px;margin:0 0 4px}
+  .dataveilig .kaart p,.vier .kaart p{font-size:14.5px;line-height:1.5}
+  .vwo{margin-top:16px;padding:16px 18px;font-size:15px}
+  /* GripCoach-kaarten */
+  .fkaart .f{aspect-ratio:16/7}
+  .fkaart .t{padding:16px 18px 18px}
+  .fkaart h3{font-size:19px;margin:4px 0 6px}
+  .fkaart p{font-size:14.5px;line-height:1.5}
+  .fkaart .t p:has(+ .mail){margin-bottom:12px}
+  .fkaart .mail{padding-top:10px;font-size:13px}
+  /* momenten en analyse */
+  .moment{padding:18px 16px;gap:10px;border-radius:18px}
+  .moment h3{font-size:17px;margin-bottom:2px}
+  .moment h3:before{height:20px}
+  .moment .bub{font-size:14px}
+  .vorm{padding:14px 14px 18px;border-radius:18px}
+  .vorm .vis{height:150px;margin-bottom:14px}
+  .vorm h3{font-size:18px;margin-bottom:6px}
+  .vorm p{font-size:14.5px;line-height:1.5}
+  .zakregel{margin-top:20px}
+  /* vergelijking: twee naast elkaar */
+  .vier-vk{grid-template-columns:1fr 1fr !important;gap:10px;margin-top:24px}
+  .vk{padding:16px 13px;border-radius:16px}
+  .vk h3{font-size:16px}
+  .vk>p{font-size:13px;margin-top:4px}
+  .vk ul{margin:12px 0 14px;gap:8px;align-content:start}
+  .vk li{font-size:13px;gap:6px}
+  .vk li span{width:18px;height:18px;font-size:10px}
+  .oordeel{font-size:12.5px;padding:6px 10px}
+  /* voettekst */
+  footer{padding:44px 0 130px;font-size:13.5px}
+  footer .rijen{grid-template-columns:1fr 1fr;gap:26px 20px}
+  footer .rijen>div:first-child{grid-column:1 / -1}
+  footer .slogan{font-size:19px}
+  footer a{margin-bottom:6px}
+  footer h4{margin-bottom:10px}
+  footer .klein{margin-top:26px;padding-top:16px;font-size:12px;line-height:1.5}
 }
